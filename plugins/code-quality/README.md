@@ -29,10 +29,16 @@ full variable table):
 - `data-files/sonar_repo_metrics.json`
 - `data-files/all_groups_report.json`
 - `data-files/project_group_map.json`
+- `data-files/sonar_aging_merged.json`
 
-Sample versions of these files are already shipped under `data-files/` so
-you can test the agent without running the external pipeline with
-currently shipped files that contains dummy data, not real Sonar output.
+`data-files/` is git-ignored in its entirety — never commit anything there; the report template ships from [`report-template/`](report-template/) instead and is copied in by the agent's Task 0.
+
+To try the agent without running the external pipeline, copy the dummy
+samples shipped under [`examples/`](examples/) into `data-files/`:
+
+```sh
+cp examples/*.json data-files/
+```
 
 ## Install
 

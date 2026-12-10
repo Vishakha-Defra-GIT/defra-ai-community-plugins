@@ -15,6 +15,9 @@ model: Claude Sonnet 5 (copilot)
 Every task below, and every step inside the skills it invokes, ends with a `Checkpoint:`. Per the Guardrails rule in [copilot-instructions.md](../copilot-instructions.md), print that checkpoint's checklist in the chat — ticking `[ok]`/`[x]` only for what you actually verified — before moving to the next task. Do not defer all checkpoints to the end.
 
 ### Task 0: Confirm the data files exist
+- `data-files/` is git-ignored, so first copy the report template into it (overwrite if already present):
+  `report-template/governance_report.html` → `data-files/governance_report.html`
+  `report-template/defra-logo.svg` → `data-files/defra-logo.svg`
 - Files: `$sonar_repo_metrics_file`, `$all_group_report_file`, `$group_to_project_mapping` (see `data-files/` table in [copilot-instructions.md](../copilot-instructions.md))
 - Checkpoint: all three exist — print `[ok]`/`[x]` per file
 - If any are missing, stop and report which — do not try to generate them

@@ -291,13 +291,13 @@ def _build_sonarcloud(org_summaries: dict, env: dict, source: str) -> tuple[dict
 
     orgs = {
         "defra": {
-            "plan": env.get("SONARCLOUD_DEFRA_PLAN", "Enterprise Edition"),
-            "capacity": _env_int(env, "SONARCLOUD_DEFRA_LOC_CAPACITY", 1_000_000),
+            "plan": env.get("SONARCLOUD_DEFRA_PLAN", "Scale Edition"),
+            "capacity": _env_int(env, "SONARCLOUD_DEFRA_LOC_CAPACITY", 850_000),
             "freq": env.get("SONARCLOUD_DEFRA_BILLING_FREQUENCY", ""),
         },
         "defragovuk": {
-            "plan": env.get("SONARCLOUD_DEFRAGOVUK_PLAN", "Team plan"),
-            "capacity": _env_int(env, "SONARCLOUD_DEFRAGOVUK_LOC_CAPACITY", 300_000),
+            "plan": env.get("SONARCLOUD_DEFRAGOVUK_PLAN", "Growth Plan"),
+            "capacity": _env_int(env, "SONARCLOUD_DEFRAGOVUK_LOC_CAPACITY", 250_000),
             "freq": env.get("SONARCLOUD_DEFRAGOVUK_BILLING_FREQUENCY", ""),
         },
     }
@@ -346,8 +346,8 @@ def _build_sonarcloud(org_summaries: dict, env: dict, source: str) -> tuple[dict
 def _build_sonarqube(summary: dict, env: dict, source: str) -> tuple[dict, str]:
     high = float(_env_int(env, "LOC_UTILISATION_HIGH_PCT", 90))
     medium = float(_env_int(env, "LOC_UTILISATION_MEDIUM_PCT", 75))
-    plan = env.get("SONARQUBE_PLAN", "Enterprise Edition")
-    capacity = _env_int(env, "SONARQUBE_LOC_CAPACITY", 5_000_000)
+    plan = env.get("SONARQUBE_PLAN", "Self-Managed Edition")
+    capacity = _env_int(env, "SONARQUBE_LOC_CAPACITY", 1_500_000)
     expiration = env.get("SONARQUBE_EXPIRATION", "")
 
     s = dict(summary)
